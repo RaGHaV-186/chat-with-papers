@@ -1,16 +1,21 @@
-# This is a sample Python script.
-
-# Press ⌃R to execute it or replace it with your code.
-# Press Double ⇧ to search everywhere for classes, files, tool windows, actions, and settings.
+from pypdf import PdfReader
 
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press ⌘F8 to toggle the breakpoint.
+def load_pdf(path: str) -> str:
+    reader = PdfReader(path)
+    pieces = []
+    for page in reader.pages:
+        text = page.extract_text()
+        pieces.append(text)
+    return "\n".join(pieces)
 
 
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
-
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+def chunk_text(text: str, chunk_size: int, overlap: int) -> list[str]:
+    stride = chunk_size - overlap
+    chunks = []
+    start = 0
+    while start < len(text):
+        chunk = text[start : start + chunk_size]
+        chunks.append(chunk)
+        start = start + stride
+    return chunks
